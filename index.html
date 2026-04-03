@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense & Budget Visualizer</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header class="main-header">
+            <h1>Expense Tracker</h1>
+            <button id="theme-toggle">🌙 Mode Gelap</button>
+        </header>
+
+        <section class="card balance-card">
+            <h2>Total Saldo</h2>
+            <h1 id="balance">Rp 0</h1>
+            
+            <div class="budget-setup">
+                <label for="budget-limit">Batas Pengeluaran:</label>
+                <input type="number" id="budget-limit" placeholder="Atur batas (Opsional)">
+            </div>
+            <p id="budget-warning" class="hidden">⚠️ Pengeluaran melebihi batas!</p>
+        </section>
+
+        <section class="card form-card">
+            <h3>Tambah Transaksi Baru</h3>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <input type="text" id="item-name" placeholder="Nama Barang" required>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="item-amount" placeholder="Jumlah (Rp)" required min="1">
+                </div>
+                <div class="form-group">
+                    <select id="item-category" required>
+                        <option value="" disabled selected>Pilih Kategori</option>
+                        <option value="Food">Makanan (Food)</option>
+                        <option value="Transport">Transportasi (Transport)</option>
+                        <option value="Fun">Hiburan (Fun)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Tambah</button>
+            </form>
+        </section>
+
+        <div class="dashboard-grid">
+            
+            <section class="card list-card">
+                <header class="list-header">
+                    <h3>Transactions</h3>
+                    <select id="sort-select" class="sort-dropdown">
+                        <option value="terbaru">Terbaru</option>
+                        <option value="terbesar">Terbesar</option>
+                        <option value="terkecil">Terkecil</option>
+                    </select>
+                </header>
+                <ul id="transaction-list" class="transaction-list">
+                    </ul>
+            </section>
+
+            <section class="card chart-card">
+                <h3>Spending by Category</h3>
+                <div class="chart-container">
+                    <canvas id="expense-chart"></canvas>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="main-footer">
+            <p>&copy; 2026 CodingCamp Project.</p>
+        </footer>
+    </main>
+</body>
+</html>
